@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#20223e">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Practice tracking partner actions and preparing a weekly brief.">
+    <title>Partner Follow-Up Tracker</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#weekly-brief">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>Partner Follow-Up Tracker</strong><small>Reporting demo</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="sample-badge">Fictional data</span>
+        <button class="button primary" type="button" data-add><span aria-hidden="true">+</span> Add action</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <aside class="rail">
+        <nav aria-label="Workspace">
+          <a href="#weekly-brief">Weekly brief</a>
+          <a href="#follow-ups">Follow-ups</a>
+          <a href="#requirements">Requirements</a>
+        </nav>
+        <p class="storage-note" id="storage-note" role="status">Practice changes stay in this browser.</p>
+      </aside>
+      <main id="main-content" tabindex="-1"></main>
+    </div>
+    <div class="toast" role="status" id="toast" hidden></div>
+    <dialog id="editor" aria-labelledby="editor-title" aria-describedby="editor-description">
+      <form id="action-form">
+        <header class="dialog-heading">
+          <div>
+            <h2 id="editor-title">Add action</h2>
+            <p id="editor-description">Use fictional, organization-level details.</p>
+          </div>
+          <button class="button quiet close" type="button" data-close aria-label="Close editor">×</button>
+        </header>
+        <div class="form-grid">
+          <label class="wide">Next action<input name="action" required maxlength="160"></label>
+          <label>Partner organization<input name="partner" required maxlength="100"></label>
+          <label>Owner role<input name="owner" required maxlength="80"></label>
+          <label>Workstream<select name="workstream" required></select></label>
+          <label>Status<select name="status" required></select></label>
+          <label>Logged date<input type="date" name="logged" required></label>
+          <label>Due date<input type="date" name="due" required></label>
+          <label class="wide" id="completed-field" hidden>Completed on<input type="date" name="completed"></label>
+          <label class="wide"><span id="update-label">Latest update or blocker</span><textarea name="update" maxlength="420" rows="3"></textarea></label>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <footer class="dialog-actions">
+          <button type="button" class="button secondary" data-close>Cancel</button>
+          <button type="submit" class="button primary">Save action</button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>

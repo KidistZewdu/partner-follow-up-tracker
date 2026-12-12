@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#20223e">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Practice tracking partner actions and preparing a weekly brief.">
+    <title>Partner Follow-Up Tracker | Shared pilot</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main-content" hidden>Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#weekly-brief">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>Partner Follow-Up Tracker</strong><small>Shared pilot</small></span>
+      </a>
+      <div class="header-actions">
+        <span class="sample-badge">Fictional data</span>
+        <span id="pilot-user" class="pilot-user" hidden></span>
+        <button class="button secondary" type="button" data-sign-out hidden>Sign out</button>
+        <button class="button primary" type="button" data-add hidden><span aria-hidden="true">+</span> Add action</button>
+      </div>
+    </header>
+    <section class="pilot-entry" id="pilot-entry" aria-labelledby="pilot-title">
+      <div class="pilot-entry-main">
+        <h1 id="pilot-title">Sign in to the tracker</h1>
+        <p>Use a demo staff account to review partner actions and the weekly brief.</p>
+        <form id="pilot-sign-in">
+          <label>Username<input name="username" autocomplete="username" required maxlength="64"></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+          <button class="button primary" type="submit">Sign in</button>
+          <p class="pilot-error" id="pilot-error" role="alert" hidden></p>
+        </form>
+      </div>
+      <aside class="pilot-entry-aside" aria-label="Demo staff permissions">
+        <h2>Two staff roles</h2>
+        <dl>
+          <div><dt>Editor</dt><dd>Add and update actions, review the weekly brief and see recent changes.</dd></div>
+          <div><dt>Reviewer</dt><dd>Read the same actions and review the brief and change history.</dd></div>
+        </dl>
+      </aside>
+    </section>
+    <div class="workspace" id="pilot-workspace" hidden>
+      <aside class="rail">
+        <nav aria-label="Workspace">
+          <a href="#weekly-brief">Weekly brief</a>
+          <a href="#follow-ups">Follow-ups</a>
+          <a href="#history">Change history</a>
+        </nav>
+        <button class="button secondary pilot-refresh" type="button" data-refresh>Refresh actions</button>
+      </aside>
+      <main id="main-content" tabindex="-1"></main>
+    </div>
+    <div class="toast" role="status" id="toast" hidden></div>
+    <dialog id="editor" aria-labelledby="editor-title" aria-describedby="editor-description">
+      <form id="action-form">
+        <header class="dialog-heading">
+          <div>
+            <h2 id="editor-title">Add action</h2>
+            <p id="editor-description">Use fictional, organization-level details.</p>
+          </div>
+          <button class="button quiet close" type="button" data-close aria-label="Close editor">×</button>
+        </header>
+        <div class="form-grid">
+          <label class="wide">Next action<input name="action" required maxlength="160"></label>
+          <label>Partner organization<input name="partner" required maxlength="100"></label>
+          <label>Owner role<input name="owner" required maxlength="80"></label>
+          <label>Workstream<select name="workstream" required></select></label>
+          <label>Status<select name="status" required></select></label>
+          <label>Logged date<input type="date" name="logged" required></label>
+          <label>Due date<input type="date" name="due" required></label>
+          <label class="wide" id="completed-field" hidden>Completed on<input type="date" name="completed"></label>
+          <label class="wide"><span id="update-label">Latest update or blocker</span><textarea name="update" maxlength="420" rows="3"></textarea></label>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <footer class="dialog-actions">
+          <button type="button" class="button secondary" data-close>Cancel</button>
+          <button type="submit" class="button primary">Save action</button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.pilot-data*/
+.pilot-data*
+*.sqlite
+*.sqlite3
+*.tar.gz
+*.partial
+*.log
+npm-cache/
